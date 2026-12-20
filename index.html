@@ -1414,6 +1414,166 @@
       font-size: 14px;
     }
 
+    .x-cmt-list {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--x-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .x-cmt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .x-cmt-ava {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #e8eef3;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .x-cmt-ava img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .x-cmt-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .x-cmt-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+
+    .x-cmt-name {
+      font-weight: 700;
+      color: var(--x-ink);
+    }
+
+    .x-cmt-sub {
+      color: var(--x-muted);
+      font-size: 11.5px;
+    }
+
+    .x-cmt-author-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--x-blue-soft);
+      color: var(--x-blue);
+    }
+
+    .x-cmt-text {
+      margin-top: 2px;
+      color: var(--x-ink);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .x-cmt-tools {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--x-muted);
+    }
+
+    .x-cmt-tool-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .x-cmt-tool-btn:hover {
+      color: var(--x-blue);
+    }
+
+    .x-cmt-tool-btn.is-liked {
+      color: var(--x-pink);
+    }
+
+    .x-ed-cmt-box {
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--x-border-strong);
+      background: #fafcfd;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .x-ed-cmt-item {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--x-border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .x-imp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(15, 20, 25, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .x-imp-modal.is-open {
+      display: flex;
+    }
+
+    .x-imp-dialog {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      border: 1px solid var(--x-border-strong);
+      box-shadow: 0 20px 50px rgba(15, 20, 25, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 88vh;
+    }
+
     @media (max-width: 480px) {
       .x-avatar-wrap {
         width: 82px;
@@ -1448,6 +1608,7 @@
       <button type="button" class="x-mini-btn" id="btnPreviewDevice" title="切换桌面端与手机窄屏预览">📱 手机预览</button>
       <button type="button" class="x-mini-btn" id="btnBlankTemplate" title="一键清空所有示例图文，方便他人直接重填">🧹 清空为新模板</button>
       <button type="button" class="x-mini-btn" id="btnCopyShareCode" title="复制轻量配置分享码发给他人导入">🔗 复制分享码</button>
+      <button type="button" class="x-mini-btn x-mini-btn-primary" id="btnOpenImportModal" title="导入已做完的酒馆正则 .json、配置 .json 或 .html 二次修改">📥 导入 JSON / 正则</button>
       <button type="button" class="x-mini-btn" id="btnOpenRegexTab" title="直接打开查找正则式与酒馆正则JSON导出面板">⚡ 导出正则 / 查找正则式</button>
     </div>
   </div>
@@ -1668,7 +1829,7 @@
               <button type="button" class="x-mini-btn x-mini-btn-dark" id="btnCopyTavernCode">📋 复制酒馆 first_mes 代码</button>
               <button type="button" class="x-mini-btn" id="btnDownloadCleanHtml">💾 下载开场页 HTML</button>
               <button type="button" class="x-mini-btn" id="btnExportJson">📤 导出配置 JSON</button>
-              <button type="button" class="x-mini-btn" id="btnImportJson">📥 导入配置 JSON</button>
+              <button type="button" class="x-mini-btn x-mini-btn-primary" id="btnImportJson">📥 导入正则 / 配置 JSON</button>
               <button type="button" class="x-mini-btn x-mini-btn-danger" id="btnResetDefault">⟲ 恢复默认示例</button>
             </div>
             <div class="x-field" style="margin-top:6px;">
@@ -1757,7 +1918,7 @@
 
     <!-- 隐藏本地文件选择器 -->
     <input type="file" id="hiddenImagePicker" accept="image/*,image/*" style="display:none;" />
-    <input type="file" id="hiddenJsonPicker" accept="application/json,.json" style="display:none;" />
+    <input type="file" id="hiddenJsonPicker" accept="application/json,.json,.html,.htm,text/html" style="display:none;" />
 
     <!-- 顶部主页横幅 Banner（自动兼容图片与视频直链） -->
     <div class="x-banner" id="heroBanner" title="点击查看横幅">
@@ -1849,6 +2010,37 @@
   <!-- 图片放大查看灯箱 -->
   <div class="x-lightbox" id="lightboxModal" role="dialog" aria-label="图片大图预览">
     <img id="lightboxImg" src="" alt="放大预览" />
+  </div>
+
+  <!-- 二次导入弹窗（导出纯净玩家版或酒馆正则时自动移除） -->
+  <div class="x-imp-modal" id="xImportModal" role="dialog" aria-label="导入JSON或正则继续修改">
+    <div class="x-imp-dialog">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--x-border);display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:14.5px;font-weight:700;color:var(--x-ink);">导入已导出的酒馆正则 (.json) / 配置 / HTML 二次修改</div>
+          <div style="font-size:11.5px;color:var(--x-muted);margin-top:2px;">支持将做完的酒馆正则 .json、开场页 .html 或配置 .json 导回编辑器继续增删改</div>
+        </div>
+        <button type="button" class="x-mini-btn" id="btnCloseImportModal">✕</button>
+      </div>
+      <div style="padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;font-size:12.5px;">
+        <div style="padding:13px;border-radius:12px;background:var(--x-blue-soft);border:1px solid rgba(29,155,240,0.25);display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:700;color:var(--x-ink);">方式一：选择本地文件一键导入（推荐）</div>
+          <div style="font-size:11.5px;color:var(--x-muted);line-height:1.5;">支持直接选择：<strong>① 导出好的酒馆正则文件 (.json)</strong>、<strong>② 工程配置备份 (.json)</strong>、<strong>③ 固化开场页 (.html)</strong>。所有资料、推文、评论、直链与触发标记都会自动还原！</div>
+          <button type="button" class="x-mini-btn x-mini-btn-primary" id="btnPickImportFileModal" style="padding:9px 14px;font-size:13px;justify-content:center;">📁 选择 .json 或 .html 文件导入</button>
+        </div>
+        <div class="x-field" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <label for="inpImportPasteArea" style="margin:0;font-weight:700;">方式二：直接粘贴 JSON 全文 / HTML 代码 / 分享码 / #0 楼文本</label>
+            <button type="button" class="x-mini-btn" id="btnClearImportPaste">清空</button>
+          </div>
+          <textarea id="inpImportPasteArea" class="x-code-box" rows="6" placeholder="在此粘贴酒馆正则 .json、配置 .json、replaceString 中的 HTML、XOPEN1:... 分享码或 #0 楼触发原文..."></textarea>
+        </div>
+      </div>
+      <div style="padding:12px 18px;border-top:1px solid var(--x-border);background:var(--x-surface);display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="x-mini-btn" id="btnCancelImportModal">取消</button>
+        <button type="button" class="x-mini-btn x-mini-btn-dark" id="btnConfirmPasteImport">解析并导入编辑器</button>
+      </div>
+    </div>
   </div>
 
   <!-- 底部轻提示 -->
@@ -1997,6 +2189,10 @@
               replies: 18,
               reposts: 42,
               likes: 316,
+              comments: [
+                { name: '早起买美式的路人', handle: '@latte_0930', time: '9分钟前', text: '靠窗这桌光线也太好看了，录音笔里真的能听见冰块裂开的声音吗？', likes: 12, liked: false, isAuthor: false },
+                { name: '白川 凛', handle: '@rin_shirakawa', time: '6分钟前', text: '能听见，连某人靠近桌边的脚步声都录得很清楚。', likes: 38, liked: true, isAuthor: true },
+              ],
             },
             {
               id: 'g_2',
@@ -2047,6 +2243,9 @@
               replies: 12,
               reposts: 21,
               likes: 245,
+              comments: [
+                { name: '工作室常客', handle: '@synth_cat', time: '2小时前', text: '催稿人已经在路上了（小声）', likes: 5, liked: false, isAuthor: false },
+              ],
             },
             {
               id: 'p102',
@@ -2093,6 +2292,8 @@
         bookmarkedIds: {},
         expandedIds: {},
         replyOpenIds: {},
+        replyToTargetMap: {},
+        commentUserNick: '',
         pendingImgTarget: null,
         // 音频与视频运行时状态（单实例互斥播放防串音）
         activeAudioEl: null,
@@ -2101,13 +2302,44 @@
         bgmPlaying: false,
       };
 
+      function getReachableWindows() {
+        const list = [window];
+        try { if (window.parent && window.parent !== window) list.push(window.parent); } catch (_e) {}
+        try { if (window.top && !list.includes(window.top)) list.push(window.top); } catch (_e) {}
+        return list;
+      }
+
+      function pickTavernFn(name) {
+        const wins = getReachableWindows();
+        for (let i = 0; i < wins.length; i++) {
+          try {
+            const w = wins[i];
+            if (typeof w[name] === 'function') return w[name].bind(w);
+            if (w.TavernHelper && typeof w.TavernHelper[name] === 'function') return w.TavernHelper[name].bind(w.TavernHelper);
+          } catch (_e) {}
+        }
+        return null;
+      }
+
+      function getSillyTavernContext() {
+        const wins = getReachableWindows();
+        for (let i = 0; i < wins.length; i++) {
+          try {
+            const w = wins[i];
+            if (w.SillyTavern && typeof w.SillyTavern.getContext === 'function') return w.SillyTavern.getContext();
+          } catch (_e) {}
+        }
+        return null;
+      }
+
       function hasFn(name) {
-        return typeof window[name] === 'function';
+        return Boolean(pickTavernFn(name));
       }
 
       async function callApi(name, ...args) {
-        if (!hasFn(name)) return undefined;
-        const r = window[name](...args);
+        const fn = pickTavernFn(name);
+        if (!fn) return undefined;
+        const r = fn(...args);
         return r && typeof r.then === 'function' ? await r : r;
       }
 
@@ -2121,12 +2353,10 @@
       }
 
       function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        const text = String(str == null ? '' : str);
+        const amp = String.fromCharCode(38);
+        const re = new RegExp('[' + String.fromCharCode(38, 60, 62, 34, 39) + ']', 'g');
+        return text.replace(re, (c) => amp + '#' + c.charCodeAt(0) + ';');
       }
 
       function formatBioWithTags(text) {
@@ -2415,6 +2645,84 @@
       }
 
       // ==================== 配置读取与保存 ====================
+      function normalizeCommentList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        return rawList.map((c) => ({
+          name: String(c?.name ?? c?.user ?? ''),
+          handle: String(c?.handle ?? ''),
+          time: String(c?.time ?? ''),
+          text: String(c?.text ?? ''),
+          likes: Math.max(0, Number(c?.likes) || 0),
+          liked: Boolean(c?.liked),
+          isAuthor: Boolean(c?.isAuthor),
+          _custom: Boolean(c?._custom),
+        }));
+      }
+
+      function getCustomCmtStoreKey() {
+        const h = (state.config?.profile?.handle || state.config?.profile?.name || 'default').replace(/\s+/g, '');
+        return 'x_white_custom_cmts_' + h;
+      }
+
+      function detectDefaultCommentNick() {
+        if (state.commentUserNick && state.commentUserNick.trim()) return state.commentUserNick.trim();
+        try {
+          const saved = window.localStorage.getItem(getCustomCmtStoreKey() + '_nick');
+          if (saved && saved.trim()) {
+            state.commentUserNick = saved.trim();
+            return state.commentUserNick;
+          }
+        } catch (_e) {}
+        const ctx = getSillyTavernContext();
+        if (ctx && ctx.name1 && String(ctx.name1).trim()) {
+          state.commentUserNick = String(ctx.name1).trim();
+          return state.commentUserNick;
+        }
+        state.commentUserNick = '我';
+        return state.commentUserNick;
+      }
+
+      function mergeStoredPlayerComments() {
+        if (!state.playerOnly) return;
+        try {
+          const raw = window.localStorage.getItem(getCustomCmtStoreKey());
+          if (!raw) return;
+          const map = JSON.parse(raw) || {};
+          const applyArr = (arr) => {
+            (arr || []).forEach((item) => {
+              if (Array.isArray(map[item.id])) {
+                if (!Array.isArray(item.comments)) item.comments = [];
+                map[item.id].forEach((sc) => item.comments.push(sc));
+              }
+            });
+          };
+          applyArr(state.config.greetings);
+          applyArr(state.config.posts);
+        } catch (_e) {}
+      }
+
+      function persistPlayerComments() {
+        try {
+          if (state.commentUserNick) {
+            window.localStorage.setItem(getCustomCmtStoreKey() + '_nick', state.commentUserNick);
+          }
+          if (!state.playerOnly) {
+            saveDraft();
+            return;
+          }
+          const map = {};
+          const collect = (arr) => {
+            (arr || []).forEach((item) => {
+              const custom = (item.comments || []).filter((c) => c && c._custom);
+              if (custom.length) map[item.id] = custom;
+            });
+          };
+          collect(state.config.greetings);
+          collect(state.config.posts);
+          window.localStorage.setItem(getCustomCmtStoreKey(), JSON.stringify(map));
+        } catch (_e) {}
+      }
+
       function normalizeConfig(raw) {
         const def = createDefaultConfig(true);
         if (!raw || typeof raw !== 'object') return createDefaultConfig(false);
@@ -2440,6 +2748,7 @@
             replies: Number(g.replies) || 0,
             reposts: Number(g.reposts) || 0,
             likes: Number(g.likes) || 0,
+            comments: normalizeCommentList(g.comments),
           })) : createDefaultConfig(false).greetings,
           posts: Array.isArray(raw.posts) ? raw.posts.map((p, i) => ({
             id: p.id || `p_${Date.now()}_${i}`,
@@ -2452,6 +2761,7 @@
             replies: Number(p.replies) || 0,
             reposts: Number(p.reposts) || 0,
             likes: Number(p.likes) || 0,
+            comments: normalizeCommentList(p.comments),
           })) : [],
           aboutCards: Array.isArray(raw.aboutCards) ? raw.aboutCards.map((c, i) => ({
             id: c.id || `ab_${Date.now()}_${i}`,
@@ -2479,6 +2789,7 @@
         if (state.playerOnly) {
           document.body.classList.remove('has-site-bar');
           document.getElementById('siteStudioBar')?.classList.add('is-hidden');
+          mergeStoredPlayerComments();
           return;
         }
 
@@ -2570,43 +2881,134 @@
         }
       }
 
+      async function collectCardFirstMessages() {
+        try {
+          const getCharFn = pickTavernFn('getCharacter') || pickTavernFn('getCharData');
+          if (getCharFn) {
+            const cd = await getCharFn('current');
+            if (cd && Array.isArray(cd.first_messages) && cd.first_messages.length) return cd.first_messages.slice();
+            if (cd && typeof cd.first_mes === 'string') {
+              const alts = Array.isArray(cd.alternate_greetings) ? cd.alternate_greetings : (Array.isArray(cd.data?.alternate_greetings) ? cd.data.alternate_greetings : []);
+              return [cd.first_mes, ...alts];
+            }
+          }
+        } catch (_e) {}
+        try {
+          const ctx = getSillyTavernContext();
+          const ch = ctx && ctx.characters && ctx.characterId !== undefined ? ctx.characters[ctx.characterId] : null;
+          if (ch && typeof ch.first_mes === 'string') {
+            const alts = Array.isArray(ch.data?.alternate_greetings) ? ch.data.alternate_greetings : (Array.isArray(ch.alternate_greetings) ? ch.alternate_greetings : []);
+            return [ch.first_mes, ...alts];
+          }
+        } catch (_e) {}
+        return [];
+      }
+
       async function jumpToGreetingSwipe(swipeId, greetingItem) {
         stopActiveCardAudio();
         if (greetingItem && greetingItem.persistAudioOnJump && greetingItem.audioUrl) {
           mountPersistentGreetingAudio(greetingItem.audioUrl, greetingItem.audioTitle || greetingItem.title);
         }
+        const t = Math.max(0, Number(swipeId) || 0);
+        const cardMsgs = await collectCardFirstMessages();
 
+        // Tier 1: TavernHelper setChatMessages (with automatic alternate_greetings backfill)
         if (hasFn('setChatMessages')) {
           try {
-            if (hasFn('getCharacter') && hasFn('getChatMessages')) {
-              const charData = await callApi('getCharacter', 'current');
+            let curSwipes = [];
+            if (hasFn('getChatMessages')) {
               const msgs = await callApi('getChatMessages', 0, { include_swipes: true });
-              if (charData?.first_messages && Array.isArray(msgs) && msgs[0]?.swipes) {
-                const merged = msgs[0].swipes.slice();
-                let added = false;
-                for (let i = merged.length; i < charData.first_messages.length; i++) {
-                  merged.push(charData.first_messages[i]);
+              if (Array.isArray(msgs) && msgs[0] && Array.isArray(msgs[0].swipes)) {
+                curSwipes = msgs[0].swipes.slice();
+              }
+            }
+            let added = false;
+            if (cardMsgs.length > curSwipes.length) {
+              if (!curSwipes.length) {
+                curSwipes = cardMsgs.slice();
+                added = true;
+              } else {
+                for (let i = curSwipes.length; i < cardMsgs.length; i++) {
+                  curSwipes.push(cardMsgs[i]);
                   added = true;
-                }
-                if (added) {
-                  await callApi('setChatMessages', [{ message_id: 0, swipes: merged }]);
                 }
               }
             }
-
-            await callApi('setChatMessages', [{ message_id: 0, swipe_id: swipeId }]);
-            state.activeSwipeId = swipeId;
+            if (curSwipes.length > 0 && t >= curSwipes.length) {
+              showToast(`角色卡当前共 ${Math.max(0, curSwipes.length - 1)} 个备选开场白，尚未添加第 #${t} 个`);
+              return;
+            }
+            const patch = added ? { message_id: 0, swipes: curSwipes, swipe_id: t } : { message_id: 0, swipe_id: t };
+            await callApi('setChatMessages', [patch], { refresh: 'affected' });
+            state.activeSwipeId = t;
             renderAll();
-            showToast(`已切入第 #${swipeId} 张开场白`);
+            showToast(`已切入第 #${t} 张开场白`);
             return;
-          } catch (err) {
-            showToast(`切换失败：${err?.message || err}`);
-            return;
+          } catch (_err) {
+            // Fall through to Tier 2
           }
         }
-        state.activeSwipeId = swipeId;
+
+        // Tier 2: SillyTavern.getContext() direct swipe update + reload
+        try {
+          const ctx = getSillyTavernContext();
+          const m0 = ctx && ctx.chat && ctx.chat[0];
+          if (m0) {
+            if (!Array.isArray(m0.swipes) || !m0.swipes.length) m0.swipes = [m0.mes || ''];
+            for (let k = m0.swipes.length; k < cardMsgs.length; k++) m0.swipes.push(cardMsgs[k]);
+            if (t >= m0.swipes.length) {
+              showToast(`角色卡当前共 ${Math.max(0, m0.swipes.length - 1)} 个备选开场白，尚未添加第 #${t} 个`);
+              return;
+            }
+            m0.swipe_id = t;
+            m0.mes = m0.swipes[t];
+            if (typeof ctx.saveChatConditional === 'function') await ctx.saveChatConditional();
+            else if (typeof ctx.saveChat === 'function') await ctx.saveChat();
+            if (typeof ctx.reloadCurrentChat === 'function') {
+              await ctx.reloadCurrentChat();
+              return;
+            }
+          }
+        } catch (_e) {}
+
+        // Tier 3: LALib /swipes-go slash command
+        if (hasFn('triggerSlash')) {
+          try {
+            await callApi('triggerSlash', '/swipes-go ' + t);
+            state.activeSwipeId = t;
+            renderAll();
+            return;
+          } catch (_e) {}
+        }
+
+        // Tier 4: Parent DOM .swipe_right / .swipe_left click fallback
+        try {
+          const wins = getReachableWindows();
+          let doc = null;
+          for (let i = 1; i < wins.length && !doc; i++) {
+            try { doc = wins[i].document; } catch (_e) {}
+          }
+          if (doc) {
+            const mes = Array.prototype.find.call(doc.querySelectorAll('#chat .mes'), (el) => el.getAttribute('mesid') === '0');
+            if (mes) {
+              const ctr = mes.querySelector('.swipes-counter');
+              const cur = ctr ? (parseInt(ctr.textContent, 10) || 1) - 1 : 0;
+              const diff = t - cur;
+              const btn = mes.querySelector(diff > 0 ? '.swipe_right' : '.swipe_left');
+              if (btn && diff !== 0) {
+                for (let k = 0; k < Math.abs(diff); k++) {
+                  setTimeout(() => btn.click(), k * 420);
+                }
+                showToast(`正在切换至第 #${t} 张开场白…`);
+                return;
+              }
+            }
+          }
+        } catch (_e) {}
+
+        state.activeSwipeId = t;
         renderAll();
-        showToast(`预览测试：已触发跳转至第 #${swipeId} 张开场白`);
+        showToast(`预览测试：已触发跳转至第 #${t} 张开场白`);
       }
 
       async function sendOpeningReply(text, targetSwipeId) {
@@ -2888,7 +3290,7 @@
                   <div class="x-actions">
                     <button type="button" class="x-act-btn act-reply" data-act="toggle-reply" data-key="${escapeHtml(key)}" title="回复">
                       <svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"></path></svg>
-                      <span>${Number(item.replies) || 0}</span>
+                      <span>${Math.max(Number(item.replies) || 0, Array.isArray(item.comments) ? item.comments.length : 0)}</span>
                     </button>
                     <button type="button" class="x-act-btn act-repost ${reposted ? 'is-on' : ''}" data-act="toggle-repost" data-key="${escapeHtml(key)}" title="转推">
                       <svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"></path></svg>
@@ -2920,20 +3322,77 @@
                   ` : ''}
                 </div>
 
-                <div class="x-inline-reply ${replyOpen ? 'is-open' : ''}">
+                ${Array.isArray(item.comments) && item.comments.length > 0 ? `
+                  <div class="x-cmt-list">
+                    ${item.comments.map((c, ci) => {
+                      const isAuth = Boolean(c.isAuthor);
+                      const dispName = isAuth ? p.name : (c.name || '匿名用户');
+                      const rawHandle = isAuth ? p.handle : (c.handle ? (c.handle.startsWith('@') ? c.handle : '@' + c.handle) : '');
+                      const cTime = c.time ? ` · ${escapeHtml(c.time)}` : '';
+                      const avaHtml = isAuth
+                        ? avatarInner
+                        : `<span>${escapeHtml((dispName || 'U').trim().charAt(0).toUpperCase())}</span>`;
+                      return `
+                        <div class="x-cmt-row">
+                          <div class="x-cmt-ava ${isAuth && useCharAvatarClass ? 'char-avatar' : ''}">${avaHtml}</div>
+                          <div class="x-cmt-body">
+                            <div class="x-cmt-meta">
+                              <span class="x-cmt-name">${escapeHtml(dispName)}</span>
+                              ${isAuth ? getVerifiedSvg(p.verified, 14) : ''}
+                              ${isAuth ? '<span class="x-cmt-author-tag">作者</span>' : ''}
+                              <span class="x-cmt-sub">${escapeHtml(rawHandle)}${cTime}</span>
+                            </div>
+                            <div class="x-cmt-text">${formatBioWithTags(c.text || '')}</div>
+                            <div class="x-cmt-tools">
+                              <button type="button" class="x-cmt-tool-btn ${c.liked ? 'is-liked' : ''}" data-act="like-cmt" data-key="${escapeHtml(key)}" data-cidx="${ci}">
+                                <span>${c.liked ? '♥' : '♡'}</span>
+                                ${Number(c.likes) > 0 ? `<span>${Number(c.likes)}</span>` : ''}
+                              </button>
+                              <button type="button" class="x-cmt-tool-btn" data-act="reply-to-cmt" data-key="${escapeHtml(key)}" data-cidx="${ci}">回复</button>
+                              ${(c._custom || !state.playerOnly) ? `<button type="button" class="x-cmt-tool-btn" data-act="del-front-cmt" data-key="${escapeHtml(key)}" data-cidx="${ci}">删除</button>` : ''}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
+
+                <div class="x-inline-reply ${replyOpen ? 'is-open' : ''}" style="flex-wrap:wrap;gap:6px;">
+                  <input
+                    type="text"
+                    class="x-dm-input"
+                    id="reply-user-${escapeHtml(key)}"
+                    data-cmt-nick-inp="1"
+                    value="${escapeHtml(detectDefaultCommentNick())}"
+                    placeholder="评论昵称"
+                    title="可自由填写评论人昵称"
+                    style="width:86px;flex:0 0 86px;font-weight:600;padding:7px 10px;"
+                  />
                   <input
                     type="text"
                     class="x-dm-input"
                     id="reply-inp-${escapeHtml(key)}"
-                    placeholder="回复 ${escapeHtml(p.handle)} 并直接开局..."
+                    data-reply-enter="${escapeHtml(key)}"
+                    placeholder="${state.replyToTargetMap[key] ? `回复 @${escapeHtml(state.replyToTargetMap[key])}...` : `自由添加评论或回复 ${escapeHtml(p.handle)}...`}"
+                    style="flex:1;min-width:140px;"
                   />
                   <button
                     type="button"
                     class="x-pill-primary"
-                    data-act="send-reply"
+                    data-act="post-comment"
                     data-key="${escapeHtml(key)}"
-                    data-swipe="${isGreeting ? item.swipeId : ''}"
-                  >回复</button>
+                  >发评论</button>
+                  ${isGreeting ? `
+                    <button
+                      type="button"
+                      class="x-mini-btn"
+                      data-act="send-reply"
+                      data-key="${escapeHtml(key)}"
+                      data-swipe="${item.swipeId}"
+                      title="将该回复作为酒馆开局消息发送并请求角色回复"
+                    >发信开局 ↗</button>
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -3101,6 +3560,42 @@
         document.getElementById('selTavernSync').value = cfg.tavernSyncMode;
       }
 
+      function renderXCommentsEditorHtml(kind, idx, item) {
+        const coms = Array.isArray(item.comments) ? item.comments : [];
+        return `
+          <div class="x-ed-cmt-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--x-ink);">💬 评论 / 回复区自由编辑 (${coms.length} 条)</span>
+              <button type="button" class="x-mini-btn x-mini-btn-dark" data-ed-act="add-cmt" data-kind="${kind}" data-idx="${idx}">+ 添加评论</button>
+            </div>
+            ${coms.length > 0 ? coms.map((c, ci) => `
+              <div class="x-ed-cmt-item">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <input type="text" data-cmt-field="name" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" value="${escapeHtml(c.name)}" placeholder="评论人昵称" style="width:110px;padding:5px 8px;font-weight:600;font-size:12px;" ${c.isAuthor ? 'disabled title="已勾选主号本人回复，自动使用主角昵称"' : ''} />
+                  <input type="text" data-cmt-field="handle" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" value="${escapeHtml(c.handle)}" placeholder="@账号(可选)" style="width:105px;padding:5px 8px;font-size:12px;" ${c.isAuthor ? 'disabled' : ''} />
+                  <input type="text" data-cmt-field="time" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" value="${escapeHtml(c.time)}" placeholder="时间(如 5分钟前)" style="width:98px;padding:5px 8px;font-size:12px;" />
+                  <input type="number" min="0" data-cmt-field="likes" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" value="${Number(c.likes) || 0}" placeholder="赞" title="评论点赞数" style="width:64px;padding:5px 7px;font-size:12px;" />
+                  <label style="display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--x-muted);cursor:pointer;">
+                    <input type="checkbox" data-cmt-check="isAuthor" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" ${c.isAuthor ? 'checked' : ''} />
+                    <span>本人回复</span>
+                  </label>
+                  <label style="display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--x-muted);cursor:pointer;">
+                    <input type="checkbox" data-cmt-check="liked" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" ${c.liked ? 'checked' : ''} />
+                    <span>红心</span>
+                  </label>
+                  <div style="margin-left:auto;display:inline-flex;gap:4px;">
+                    <button type="button" class="x-mini-btn" data-ed-act="move-cmt" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" data-dir="-1" ${ci === 0 ? 'disabled' : ''}>↑</button>
+                    <button type="button" class="x-mini-btn" data-ed-act="move-cmt" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" data-dir="1" ${ci === coms.length - 1 ? 'disabled' : ''}>↓</button>
+                    <button type="button" class="x-mini-btn x-mini-btn-danger" data-ed-act="del-cmt" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}">删除</button>
+                  </div>
+                </div>
+                <textarea rows="2" data-cmt-field="text" data-kind="${kind}" data-idx="${idx}" data-cidx="${ci}" placeholder="自由填写评论内容（支持换行与 #标签）..." style="font-size:12px;padding:6px 8px;">${escapeHtml(c.text)}</textarea>
+              </div>
+            `).join('') : `<div style="font-size:11.5px;color:var(--x-muted);">暂无预设评论，点右上角「+ 添加评论」或在推文下方点回复图标即可自由填写。</div>`}
+          </div>
+        `;
+      }
+
       function renderEditorGreetingsList() {
         const box = document.getElementById('edGreetingsList');
         const list = state.config.greetings;
@@ -3206,6 +3701,8 @@
                     <input type="number" min="0" data-g-field="likes" data-idx="${idx}" value="${g.likes}" />
                   </div>
                 </div>
+
+                ${renderXCommentsEditorHtml('greeting', idx, g)}
               </div>
             </div>
           `;
@@ -3282,6 +3779,8 @@
                     <input type="number" min="0" data-p-field="likes" data-idx="${idx}" value="${p.likes}" />
                   </div>
                 </div>
+
+                ${renderXCommentsEditorHtml('post', idx, p)}
               </div>
             </div>
           `;
@@ -3364,7 +3863,9 @@
           if (demoNode) demoNode.textContent = '{}';
           clone.querySelector('body')?.classList.remove('has-site-bar');
           clone.querySelector('#siteStudioBar')?.remove();
+          clone.querySelector('#xImportModal')?.remove();
         }
+        clone.querySelector('#xImportModal')?.classList.remove('is-open');
 
         // 写入固化 JSON 配置（避免脚本闭合符号逃逸）
         const bakedNode = clone.querySelector('#bakedConfigJson');
@@ -3481,6 +3982,13 @@
           bindGroup(`开场${n}正文`, oneLine(g.excerpt), tok => { g.excerpt = tok; });
           bindGroup(`开场${n}媒体直链`, safeUrl(g.media), tok => { g.media = tok; });
           bindGroup(`开场${n}声音直链`, safeUrl(g.audioUrl), tok => { g.audioUrl = tok; });
+          (g.comments || []).forEach((c, ci) => {
+            const cn = ci + 1;
+            if (!c.isAuthor) {
+              bindGroup(`开场${n}评论${cn}昵称`, oneLine(c.name), tok => { c.name = tok; });
+            }
+            bindGroup(`开场${n}评论${cn}内容`, oneLine(c.text), tok => { c.text = tok; });
+          });
         });
 
         const endTag = marker.startsWith('[') && marker.endsWith(']')
@@ -3815,6 +4323,7 @@
           replies: 0,
           reposts: 0,
           likes: 1,
+          comments: [],
         });
         saveDraft();
         renderEditorGreetingsList();
@@ -3823,7 +4332,45 @@
         showToast('已新增一条开场推文');
       });
 
+      function handleEditorCommentInput(e) {
+        const cmtField = e.target.getAttribute('data-cmt-field');
+        const cmtCheck = e.target.getAttribute('data-cmt-check');
+        if (!cmtField && !cmtCheck) return false;
+        const kind = e.target.getAttribute('data-kind');
+        const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+        const cidx = parseInt(e.target.getAttribute('data-cidx'), 10);
+        const list = kind === 'greeting' ? state.config.greetings : state.config.posts;
+        const item = list && list[idx];
+        if (!item || !Array.isArray(item.comments) || !item.comments[cidx]) return true;
+        const cmt = item.comments[cidx];
+        if (cmtCheck) {
+          cmt[cmtCheck] = Boolean(e.target.checked);
+          saveDraft();
+          if (kind === 'greeting') renderEditorGreetingsList();
+          else renderEditorPostsList();
+          renderAll();
+          return true;
+        }
+        if (cmtField === 'likes') {
+          cmt.likes = Math.max(0, parseInt(e.target.value, 10) || 0);
+        } else {
+          cmt[cmtField] = e.target.value;
+        }
+        saveDraft();
+        renderAll();
+        return true;
+      }
+
+      document.getElementById('edGreetingsList')?.addEventListener('change', e => {
+        if (e.target.hasAttribute('data-cmt-check')) handleEditorCommentInput(e);
+      });
+      document.getElementById('edPostsList')?.addEventListener('change', e => {
+        if (e.target.hasAttribute('data-cmt-check')) handleEditorCommentInput(e);
+      });
+
       document.getElementById('edGreetingsList')?.addEventListener('input', e => {
+        if (e.target.hasAttribute('data-cmt-check')) return;
+        if (handleEditorCommentInput(e)) return;
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
         const item = state.config.greetings[idx];
         if (!item) return;
@@ -3864,6 +4411,7 @@
           replies: 0,
           reposts: 0,
           likes: 1,
+          comments: [],
         });
         saveDraft();
         renderEditorPostsList();
@@ -3883,6 +4431,8 @@
       });
 
       document.getElementById('edPostsList')?.addEventListener('input', e => {
+        if (e.target.hasAttribute('data-cmt-check')) return;
+        if (handleEditorCommentInput(e)) return;
         const field = e.target.getAttribute('data-p-field');
         if (!field) return;
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -3990,7 +4540,7 @@
           findRegex: bundle.findRegex,
           replaceString: bundle.replaceString,
           trimStrings: [],
-          placement: [2],
+          placement: [1, 2],
           disabled: false,
           markdownOnly: true,
           promptOnly: false,
@@ -3998,6 +4548,10 @@
           substituteRegex: 0,
           minDepth: null,
           maxDepth: null,
+          _xRegexMode: bundle.mode,
+          _xRegexMarker: (document.getElementById('inpRegexMarker').value || '[X主页开场]').trim(),
+          _xTriggerText: bundle.triggerText,
+          _xEditorConfig: JSON.parse(JSON.stringify(state.config)),
         };
         downloadTextFile(
           `${scriptName.replace(/[\\/:*?"<>|]/g, '_')}.json`,
@@ -4117,6 +4671,51 @@
           renderEditorAboutList();
           renderAll();
           showToast('已删除设定资料卡');
+        } else if (act === 'add-cmt') {
+          const kind = btn.getAttribute('data-kind');
+          const list = kind === 'greeting' ? state.config.greetings : state.config.posts;
+          if (list && list[idx]) {
+            if (!Array.isArray(list[idx].comments)) list[idx].comments = [];
+            list[idx].comments.push({
+              name: detectDefaultCommentNick() === '我' ? '关注者' : detectDefaultCommentNick(),
+              handle: '',
+              time: '刚刚',
+              text: '',
+              likes: 0,
+              liked: false,
+              isAuthor: false,
+            });
+            saveDraft();
+            if (kind === 'greeting') renderEditorGreetingsList();
+            else renderEditorPostsList();
+            renderAll();
+          }
+        } else if (act === 'move-cmt') {
+          const kind = btn.getAttribute('data-kind');
+          const cidx = parseInt(btn.getAttribute('data-cidx'), 10);
+          const dir = parseInt(btn.getAttribute('data-dir'), 10);
+          const list = kind === 'greeting' ? state.config.greetings : state.config.posts;
+          const arr = list && list[idx] && list[idx].comments;
+          const target = cidx + dir;
+          if (Array.isArray(arr) && target >= 0 && target < arr.length) {
+            [arr[cidx], arr[target]] = [arr[target], arr[cidx]];
+            saveDraft();
+            if (kind === 'greeting') renderEditorGreetingsList();
+            else renderEditorPostsList();
+            renderAll();
+          }
+        } else if (act === 'del-cmt') {
+          const kind = btn.getAttribute('data-kind');
+          const cidx = parseInt(btn.getAttribute('data-cidx'), 10);
+          const list = kind === 'greeting' ? state.config.greetings : state.config.posts;
+          const arr = list && list[idx] && list[idx].comments;
+          if (Array.isArray(arr) && arr[cidx]) {
+            arr.splice(cidx, 1);
+            saveDraft();
+            if (kind === 'greeting') renderEditorGreetingsList();
+            else renderEditorPostsList();
+            renderAll();
+          }
         }
       });
 
@@ -4144,27 +4743,183 @@
         showToast('已导出工程配置 JSON');
       });
 
+      function extractBakedConfigFromHtml(htmlStr) {
+        if (!htmlStr || typeof htmlStr !== 'string') return null;
+        const idIdx = htmlStr.indexOf('id="bakedConfigJson"');
+        if (idIdx < 0) return null;
+        const openEnd = htmlStr.indexOf('>', idIdx);
+        if (openEnd < 0) return null;
+        const closeTag = '</' + 'script>';
+        const closeIdx = htmlStr.indexOf(closeTag, openEnd + 1);
+        if (closeIdx < 0) return null;
+        const rawJson = htmlStr.slice(openEnd + 1, closeIdx).trim();
+        if (!rawJson) return null;
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (parsed && parsed.config && typeof parsed.config === 'object') {
+            return parsed.config;
+          }
+        } catch (_e) {}
+        return null;
+      }
+
+      function extractMarkerFromXFindRegex(findRegex) {
+        if (!findRegex || typeof findRegex !== 'string') return '';
+        let body = findRegex.trim();
+        const m = body.match(/^\/([\s\S]+)\/[a-z]*$/);
+        if (m) body = m[1];
+        if (body.includes('(.*?)')) {
+          const firstLine = body.split('\\n')[0] || '';
+          return firstLine.replace(/\\([\\\/.\[\](){}+*?^$|])/g, '$1').trim();
+        }
+        return body.replace(/\\([\\\/.\[\](){}+*?^$|])/g, '$1').trim();
+      }
+
+      function openXImportModal() {
+        document.getElementById('xImportModal')?.classList.add('is-open');
+      }
+
+      function closeXImportModal() {
+        document.getElementById('xImportModal')?.classList.remove('is-open');
+      }
+
+      function parseAndImportAnyXSource(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) {
+          showToast('导入内容为空');
+          return false;
+        }
+
+        let importedCfg = null;
+        let msg = '';
+
+        // 1) Share code XOPEN1:...
+        if (trimmed.startsWith('XOPEN1:')) {
+          try {
+            importedCfg = decodeShareCode(trimmed);
+            msg = '已从分享码还原全部配置';
+          } catch (_e) {
+            showToast('分享码格式无效');
+            return false;
+          }
+        }
+
+        // 2) JSON (.json regex object, regex array [...], or raw config .json)
+        if (!importedCfg && (trimmed.startsWith('{') || trimmed.startsWith('['))) {
+          try {
+            let obj = JSON.parse(trimmed);
+            if (Array.isArray(obj)) {
+              obj = obj.find((x) => x && (x._xEditorConfig || x.replaceString || x.profile || x.greetings)) || obj[0];
+            }
+            if (obj && typeof obj === 'object') {
+              if (obj.scriptName) {
+                const snEl = document.getElementById('inpRegexScriptName');
+                if (snEl) snEl.value = obj.scriptName;
+              }
+              if (obj.findRegex) {
+                const mk = extractMarkerFromXFindRegex(obj.findRegex);
+                if (mk) {
+                  const mkEl = document.getElementById('inpRegexMarker');
+                  if (mkEl) mkEl.value = mk;
+                }
+              }
+              if (obj._xRegexMarker) {
+                const mkEl2 = document.getElementById('inpRegexMarker');
+                if (mkEl2) mkEl2.value = obj._xRegexMarker;
+              }
+              if (obj._xRegexMode) {
+                const modeEl = document.getElementById('selRegexMode');
+                if (modeEl) modeEl.value = obj._xRegexMode;
+              }
+
+              if (obj._xEditorConfig && typeof obj._xEditorConfig === 'object') {
+                importedCfg = obj._xEditorConfig;
+                msg = `已从酒馆正则 JSON 完整还原 (${obj.scriptName || importedCfg.profile?.name || 'X开场页'})`;
+              } else if (typeof obj.replaceString === 'string') {
+                const baked = extractBakedConfigFromHtml(obj.replaceString);
+                if (baked) {
+                  importedCfg = baked;
+                  msg = `已导入酒馆正则 (${obj.scriptName || baked.profile?.name || 'X开场页'})，现在可以继续修改`;
+                }
+              } else if (obj.config && typeof obj.config === 'object') {
+                importedCfg = obj.config;
+                msg = '配置 JSON 导入成功';
+              } else if (obj.profile || Array.isArray(obj.greetings) || Array.isArray(obj.posts)) {
+                importedCfg = obj;
+                msg = '工程配置 JSON 导入成功';
+              }
+            }
+          } catch (_jsonErr) {
+            // Fall through to HTML parser
+          }
+        }
+
+        // 3) Standalone HTML or pasted replaceString containing bakedConfigJson
+        if (!importedCfg && trimmed.includes('bakedConfigJson')) {
+          importedCfg = extractBakedConfigFromHtml(trimmed);
+          if (importedCfg) msg = '已从开场页 HTML 代码还原全部编辑内容';
+        }
+
+        if (!importedCfg) {
+          showToast('未能识别该文件格式，请导入本生成器导出的酒馆正则 .json、配置 .json 或 .html');
+          return false;
+        }
+
+        stopActiveCardAudio();
+        state.config = normalizeConfig(importedCfg);
+        saveDraft();
+        renderAllEditors();
+        renderAll();
+        refreshRegexOutputs();
+        closeXImportModal();
+        const pasteArea = document.getElementById('inpImportPasteArea');
+        if (pasteArea) pasteArea.value = '';
+
+        // Automatically open studio drawer so user can immediately edit
+        const drawer = document.getElementById('studioDrawer');
+        if (drawer && !drawer.classList.contains('is-open')) {
+          drawer.classList.add('is-open');
+          document.getElementById('btnToggleStudio')?.classList.add('is-active');
+          renderAllEditors();
+        }
+        showToast(msg || '导入成功');
+        return true;
+      }
+
       const jsonPicker = document.getElementById('hiddenJsonPicker');
+      document.getElementById('btnOpenImportModal')?.addEventListener('click', openXImportModal);
+      document.getElementById('btnCloseImportModal')?.addEventListener('click', closeXImportModal);
+      document.getElementById('btnCancelImportModal')?.addEventListener('click', closeXImportModal);
+      document.getElementById('xImportModal')?.addEventListener('click', e => {
+        if (e.target.id === 'xImportModal') closeXImportModal();
+      });
+      document.getElementById('btnClearImportPaste')?.addEventListener('click', () => {
+        const el = document.getElementById('inpImportPasteArea');
+        if (el) el.value = '';
+      });
+      document.getElementById('btnConfirmPasteImport')?.addEventListener('click', () => {
+        const el = document.getElementById('inpImportPasteArea');
+        if (!el || !el.value.trim()) {
+          showToast('请先粘贴 JSON、HTML 或分享码内容');
+          return;
+        }
+        parseAndImportAnyXSource(el.value);
+      });
+      document.getElementById('btnPickImportFileModal')?.addEventListener('click', () => {
+        jsonPicker.value = '';
+        jsonPicker.click();
+      });
       document.getElementById('btnImportJson')?.addEventListener('click', () => {
         jsonPicker.value = '';
         jsonPicker.click();
       });
 
-      jsonPicker.addEventListener('change', e => {
+      jsonPicker?.addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            state.config = normalizeConfig(parsed);
-            saveDraft();
-            renderAllEditors();
-            renderAll();
-            showToast('配置 JSON 导入成功');
-          } catch (_err) {
-            showToast('JSON 格式无效，请检查文件');
-          }
+          parseAndImportAnyXSource(ev.target.result);
         };
         reader.readAsText(file, 'utf-8');
       });
@@ -4247,6 +5002,60 @@
         renderMainArea();
       });
 
+      function findPostOrGreetingByKey(key) {
+        return state.config.greetings.find(g => g.id === key) || state.config.posts.find(p => p.id === key) || null;
+      }
+
+      function postFrontCommentForKey(key) {
+        const target = findPostOrGreetingByKey(key);
+        const inp = document.getElementById(`reply-inp-${key}`);
+        const uInp = document.getElementById(`reply-user-${key}`);
+        if (!target || !inp || !inp.value.trim()) {
+          showToast('请先输入评论内容');
+          return;
+        }
+        const nick = (uInp && uInp.value.trim()) ? uInp.value.trim() : detectDefaultCommentNick();
+        state.commentUserNick = nick;
+        if (!Array.isArray(target.comments)) target.comments = [];
+        const replyTo = state.replyToTargetMap[key];
+        const rawTxt = inp.value.trim();
+        const finalTxt = (replyTo && !rawTxt.startsWith('@' + replyTo)) ? `@${replyTo} ${rawTxt}` : rawTxt;
+        const isMainChar = nick === state.config.profile.name || nick === state.config.profile.handle;
+        target.comments.push({
+          name: nick,
+          handle: '',
+          time: '刚刚',
+          text: finalTxt,
+          likes: 0,
+          liked: false,
+          isAuthor: isMainChar,
+          _custom: Boolean(state.playerOnly),
+        });
+        delete state.replyToTargetMap[key];
+        inp.value = '';
+        persistPlayerComments();
+        if (!state.playerOnly) {
+          renderEditorGreetingsList();
+          renderEditorPostsList();
+        }
+        renderMainArea();
+        showToast('评论已发布');
+      }
+
+      document.getElementById('xAppRoot')?.addEventListener('input', e => {
+        if (e.target && e.target.hasAttribute('data-cmt-nick-inp')) {
+          state.commentUserNick = e.target.value.trim() || '我';
+          try { window.localStorage.setItem(getCustomCmtStoreKey() + '_nick', state.commentUserNick); } catch (_e) {}
+        }
+      });
+
+      document.getElementById('xAppRoot')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target && e.target.hasAttribute('data-reply-enter')) {
+          e.preventDefault();
+          postFrontCommentForKey(e.target.getAttribute('data-reply-enter'));
+        }
+      });
+
       document.getElementById('xAppRoot')?.addEventListener('click', e => {
         const tagEl = e.target.closest('.x-hashtag');
         if (tagEl) {
@@ -4306,9 +5115,49 @@
           showToast(state.bookmarkedIds[key] ? '已加入书签' : '已移出书签');
         } else if (act === 'toggle-reply') {
           state.replyOpenIds[key] = !state.replyOpenIds[key];
+          if (!state.replyOpenIds[key]) delete state.replyToTargetMap[key];
           renderMainArea();
           if (state.replyOpenIds[key]) {
             document.getElementById(`reply-inp-${key}`)?.focus();
+          }
+        } else if (act === 'post-comment') {
+          postFrontCommentForKey(key);
+        } else if (act === 'like-cmt') {
+          const item = findPostOrGreetingByKey(key);
+          const ci = parseInt(actEl.getAttribute('data-cidx'), 10);
+          if (item && Array.isArray(item.comments) && item.comments[ci]) {
+            const c = item.comments[ci];
+            c.liked = !c.liked;
+            c.likes = Math.max(0, (Number(c.likes) || 0) + (c.liked ? 1 : -1));
+            persistPlayerComments();
+            if (!state.playerOnly) {
+              renderEditorGreetingsList();
+              renderEditorPostsList();
+            }
+            renderMainArea();
+          }
+        } else if (act === 'reply-to-cmt') {
+          const item = findPostOrGreetingByKey(key);
+          const ci = parseInt(actEl.getAttribute('data-cidx'), 10);
+          if (item && Array.isArray(item.comments) && item.comments[ci]) {
+            const c = item.comments[ci];
+            const targetName = c.isAuthor ? state.config.profile.name : (c.name || '关注者');
+            state.replyToTargetMap[key] = targetName;
+            state.replyOpenIds[key] = true;
+            renderMainArea();
+            document.getElementById(`reply-inp-${key}`)?.focus();
+          }
+        } else if (act === 'del-front-cmt') {
+          const item = findPostOrGreetingByKey(key);
+          const ci = parseInt(actEl.getAttribute('data-cidx'), 10);
+          if (item && Array.isArray(item.comments) && item.comments[ci]) {
+            item.comments.splice(ci, 1);
+            persistPlayerComments();
+            if (!state.playerOnly) {
+              renderEditorGreetingsList();
+              renderEditorPostsList();
+            }
+            renderMainArea();
           }
         } else if (act === 'send-reply') {
           const inp = document.getElementById(`reply-inp-${key}`);
