@@ -23,7 +23,7 @@
       --x-danger: #f4212e;
     }
 
-    * {
+    *, * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1756,7 +1756,7 @@
     </section>
 
     <!-- 隐藏本地文件选择器 -->
-    <input type="file" id="hiddenImagePicker" accept="image/*" style="display:none;" />
+    <input type="file" id="hiddenImagePicker" accept="image/*,image/*" style="display:none;" />
     <input type="file" id="hiddenJsonPicker" accept="application/json,.json" style="display:none;" />
 
     <!-- 顶部主页横幅 Banner（自动兼容图片与视频直链） -->
@@ -2109,6 +2109,15 @@
         if (!hasFn(name)) return undefined;
         const r = window[name](...args);
         return r && typeof r.then === 'function' ? await r : r;
+      }
+
+      // 酒馆安全 JSON：把字符串里的 \" 以及裸 * & < > 转成 \uXXXX，JSON.parse 结果完全不变
+      function stSafeJson(value, indent) {
+        return JSON.stringify(value, null, indent).replace(/\\[\s\S]|[*&<>]/g, (m) => {
+          if (m === '\\"') return '\\u0022';
+          if (m.length === 2) return m;
+          return '\\u' + ('000' + m.charCodeAt(0).toString(16)).slice(-4);
+        });
       }
 
       function escapeHtml(str) {
@@ -3377,6 +3386,23 @@
         clone.querySelector('#lightboxModal')?.classList.remove('is-open');
         clone.querySelector('#toastBar')?.classList.remove('is-visible');
 
+        // 酒馆兼容处理：
+        // 1) JSON 数据块转成 \uXXXX 安全形式（不含裸 \" * & < >）
+        // 2) 主脚本以 base64 装载：不含引号/星号/HTML 实体/$ 符号，
+        //    避免「自动修复 Markdown」补引号、HTML 实体被提前解码、正则 $& / $1 替换破坏 JS
+        clone.querySelectorAll('script').forEach((s) => {
+          const type = (s.getAttribute('type') || '').toLowerCase();
+          if (type === 'application/json') {
+            try { s.textContent = stSafeJson(JSON.parse(s.textContent)); } catch (e) {}
+            return;
+          }
+          if (s.hasAttribute('data-st-decoded')) { s.remove(); return; }
+          if (s.src || s.hasAttribute('data-st-b64') || !s.textContent.trim()) return;
+          const b64 = btoa(unescape(encodeURIComponent(s.textContent)));
+          s.setAttribute('data-st-b64', '1');
+          s.textContent = '(function () { var c = new TextDecoder().decode(Uint8Array.from(atob("' + b64 + '"), function (x) { return x.charCodeAt(0); })); var s = document.createElement("script"); s.setAttribute("data-st-decoded", "1"); s.textContent = c; var me = document.currentScript; me.parentNode.insertBefore(s, me.nextSibling); })();';
+        });
+
         // 清空静态快照中的临时图片与动态容器，交由运行时按 bakedConfigJson 精准渲染
         const bImg = clone.querySelector('#heroBannerImg');
         if (bImg) bImg.setAttribute('src', '');
@@ -3598,13 +3624,13 @@
       }
 
       // ==================== 网站工作台顶栏事件 ====================
-      document.getElementById('btnPreviewDevice').addEventListener('click', e => {
+      document.getElementById('btnPreviewDevice')?.addEventListener('click', e => {
         state.mobilePreview = !state.mobilePreview;
         document.getElementById('xAppRoot').classList.toggle('is-mobile-preview', state.mobilePreview);
         e.currentTarget.textContent = state.mobilePreview ? '🖥 桌面预览' : '📱 手机预览';
       });
 
-      document.getElementById('btnBlankTemplate').addEventListener('click', () => {
+      document.getElementById('btnBlankTemplate')?.addEventListener('click', () => {
         stopActiveCardAudio();
         state.config = createDefaultConfig(true);
         saveDraft();
@@ -3618,7 +3644,7 @@
         showToast('已清空为空白新模板，现在可直接填入你的角色内容与直链');
       });
 
-      document.getElementById('btnCopyShareCode').addEventListener('click', () => {
+      document.getElementById('btnCopyShareCode')?.addEventListener('click', () => {
         const code = encodeShareCode();
         document.getElementById('inpShareCodeBox').value = code;
         copyTextCompat(code, '已复制轻量配置分享码（他人可在「4. 设定页与导出」粘贴还原）');
@@ -3635,15 +3661,15 @@
         drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      document.getElementById('btnOpenRegexTab').addEventListener('click', openRegexCenterDirectly);
-      document.getElementById('btnFooterToRegex').addEventListener('click', openRegexCenterDirectly);
+      document.getElementById('btnOpenRegexTab')?.addEventListener('click', openRegexCenterDirectly);
+      document.getElementById('btnFooterToRegex')?.addEventListener('click', openRegexCenterDirectly);
 
       // ==================== 核心编辑器事件 ====================
-      document.getElementById('btnScrollTop').addEventListener('click', () => {
+      document.getElementById('btnScrollTop')?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('btnToggleStudio').addEventListener('click', () => {
+      document.getElementById('btnToggleStudio')?.addEventListener('click', () => {
         if (state.playerOnly) return;
         const drawer = document.getElementById('studioDrawer');
         const open = drawer.classList.toggle('is-open');
@@ -3687,7 +3713,7 @@
         });
       });
 
-      document.getElementById('inpBannerUrl').addEventListener('input', e => {
+      document.getElementById('inpBannerUrl')?.addEventListener('input', e => {
         const val = e.target.value.trim();
         if (!val.startsWith('[已内嵌')) {
           state.config.profile.bannerUrl = val;
@@ -3696,7 +3722,7 @@
         }
       });
 
-      document.getElementById('inpAvatarUrl').addEventListener('input', e => {
+      document.getElementById('inpAvatarUrl')?.addEventListener('input', e => {
         const val = e.target.value.trim();
         if (!val.startsWith('[已内嵌')) {
           state.config.profile.avatarUrl = val;
@@ -3721,19 +3747,19 @@
         });
       });
 
-      document.getElementById('selTavernSync').addEventListener('change', e => {
+      document.getElementById('selTavernSync')?.addEventListener('change', e => {
         state.config.tavernSyncMode = e.target.value;
         saveDraft();
       });
 
       // 本地选图
       const imgPicker = document.getElementById('hiddenImagePicker');
-      document.getElementById('btnPickBanner').addEventListener('click', () => {
+      document.getElementById('btnPickBanner')?.addEventListener('click', () => {
         state.pendingImgTarget = { type: 'banner' };
         imgPicker.value = '';
         imgPicker.click();
       });
-      document.getElementById('btnPickAvatar').addEventListener('click', () => {
+      document.getElementById('btnPickAvatar')?.addEventListener('click', () => {
         state.pendingImgTarget = { type: 'avatar' };
         imgPicker.value = '';
         imgPicker.click();
@@ -3768,7 +3794,7 @@
       });
 
       // 面板2：开场推文增删改
-      document.getElementById('btnAddGreeting').addEventListener('click', () => {
+      document.getElementById('btnAddGreeting')?.addEventListener('click', () => {
         const nextSwipe = state.config.greetings.length > 0
           ? Math.max(...state.config.greetings.map(g => Number(g.swipeId) || 0)) + 1
           : 1;
@@ -3797,7 +3823,7 @@
         showToast('已新增一条开场推文');
       });
 
-      document.getElementById('edGreetingsList').addEventListener('input', e => {
+      document.getElementById('edGreetingsList')?.addEventListener('input', e => {
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
         const item = state.config.greetings[idx];
         if (!item) return;
@@ -3826,7 +3852,7 @@
       });
 
       // 面板3：日常动态增删改
-      document.getElementById('btnAddPost').addEventListener('click', () => {
+      document.getElementById('btnAddPost')?.addEventListener('click', () => {
         state.config.posts.unshift({
           id: 'p_' + Date.now(),
           time: '刚刚',
@@ -3848,7 +3874,7 @@
         showToast('已新增一条日常动态');
       });
 
-      document.getElementById('btnClearPosts').addEventListener('click', () => {
+      document.getElementById('btnClearPosts')?.addEventListener('click', () => {
         state.config.posts = [];
         saveDraft();
         renderEditorPostsList();
@@ -3856,7 +3882,7 @@
         showToast('已清空全部日常动态');
       });
 
-      document.getElementById('edPostsList').addEventListener('input', e => {
+      document.getElementById('edPostsList')?.addEventListener('input', e => {
         const field = e.target.getAttribute('data-p-field');
         if (!field) return;
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -3877,7 +3903,7 @@
       });
 
       // 面板4：设定卡片与分享码
-      document.getElementById('btnAddAboutCard').addEventListener('click', () => {
+      document.getElementById('btnAddAboutCard')?.addEventListener('click', () => {
         state.config.aboutCards.push({
           id: 'ab_' + Date.now(),
           title: '新设定卡片',
@@ -3893,7 +3919,7 @@
         showToast('已新增设定资料卡');
       });
 
-      document.getElementById('edPaneAbout').addEventListener('input', e => {
+      document.getElementById('edPaneAbout')?.addEventListener('input', e => {
         const field = e.target.getAttribute('data-ab-field');
         if (!field) return;
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -3905,7 +3931,7 @@
         renderAll();
       });
 
-      document.getElementById('btnApplyShareCode').addEventListener('click', () => {
+      document.getElementById('btnApplyShareCode')?.addEventListener('click', () => {
         const raw = document.getElementById('inpShareCodeBox').value;
         if (!raw.trim()) {
           showToast('请先粘贴分享码');
@@ -3929,7 +3955,7 @@
         document.getElementById(id).addEventListener('change', refreshRegexOutputs);
       });
 
-      document.getElementById('btnCopyTriggerText').addEventListener('click', () => {
+      document.getElementById('btnCopyTriggerText')?.addEventListener('click', () => {
         refreshRegexOutputs();
         copyTextCompat(
           document.getElementById('outTriggerText').value,
@@ -3937,7 +3963,7 @@
         );
       });
 
-      document.getElementById('btnCopyFindRegex').addEventListener('click', () => {
+      document.getElementById('btnCopyFindRegex')?.addEventListener('click', () => {
         refreshRegexOutputs();
         copyTextCompat(
           document.getElementById('outFindRegex').value,
@@ -3945,7 +3971,7 @@
         );
       });
 
-      document.getElementById('btnCopyReplaceString').addEventListener('click', () => {
+      document.getElementById('btnCopyReplaceString')?.addEventListener('click', () => {
         refreshRegexOutputs();
         copyTextCompat(
           document.getElementById('outReplaceString').value,
@@ -3953,7 +3979,7 @@
         );
       });
 
-      document.getElementById('btnDownloadRegexJson').addEventListener('click', () => {
+      document.getElementById('btnDownloadRegexJson')?.addEventListener('click', () => {
         refreshRegexOutputs();
         const bundle = buildRegexBundle();
         const scriptName = (document.getElementById('inpRegexScriptName').value || '[界面]纯白X个人主页开场').trim();
@@ -3981,7 +4007,7 @@
         showToast('已下载酒馆正则 .json（在酒馆「扩展 → 正则 → 导入」即可）');
       });
 
-      document.getElementById('btnDownloadHideRegexJson').addEventListener('click', () => {
+      document.getElementById('btnDownloadHideRegexJson')?.addEventListener('click', () => {
         refreshRegexOutputs();
         const bundle = buildRegexBundle();
         const baseName = (document.getElementById('inpRegexScriptName').value || '纯白X主页').replace(/^\[.*?\]/, '').trim();
@@ -4010,7 +4036,7 @@
       });
 
       // 列表操作委托
-      document.getElementById('studioDrawer').addEventListener('click', e => {
+      document.getElementById('studioDrawer')?.addEventListener('click', e => {
         const btn = e.target.closest('[data-ed-act]');
         if (!btn) return;
         const act = btn.getAttribute('data-ed-act');
@@ -4100,16 +4126,16 @@
         copyTextCompat(fenced, '已复制纯净酒馆开场白代码（含 ```html 围栏，可直接粘贴进角色卡 first_mes）');
       }
 
-      document.getElementById('btnCopyTavernCode').addEventListener('click', handleCopyFencedCode);
-      document.getElementById('btnQuickCopyBottom').addEventListener('click', handleCopyFencedCode);
+      document.getElementById('btnCopyTavernCode')?.addEventListener('click', handleCopyFencedCode);
+      document.getElementById('btnQuickCopyBottom')?.addEventListener('click', handleCopyFencedCode);
 
-      document.getElementById('btnDownloadCleanHtml').addEventListener('click', () => {
+      document.getElementById('btnDownloadCleanHtml')?.addEventListener('click', () => {
         const htmlStr = buildExportHtmlString();
         downloadTextFile('x_white_opening_card.html', htmlStr, 'text/html;charset=utf-8');
         showToast('已下载固化好全部自定义内容的 HTML 文件');
       });
 
-      document.getElementById('btnExportJson').addEventListener('click', () => {
+      document.getElementById('btnExportJson')?.addEventListener('click', () => {
         downloadTextFile(
           'x_opening_config.json',
           JSON.stringify(state.config, null, 2),
@@ -4119,7 +4145,7 @@
       });
 
       const jsonPicker = document.getElementById('hiddenJsonPicker');
-      document.getElementById('btnImportJson').addEventListener('click', () => {
+      document.getElementById('btnImportJson')?.addEventListener('click', () => {
         jsonPicker.value = '';
         jsonPicker.click();
       });
@@ -4143,7 +4169,7 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      document.getElementById('btnResetDefault').addEventListener('click', () => {
+      document.getElementById('btnResetDefault')?.addEventListener('click', () => {
         stopActiveCardAudio();
         state.config = createDefaultConfig(false);
         saveDraft();
@@ -4153,7 +4179,7 @@
       });
 
       // ==================== 前台交互（视频/声音直链/灯箱/发信/跳转） ====================
-      document.getElementById('heroBanner').addEventListener('click', e => {
+      document.getElementById('heroBanner')?.addEventListener('click', e => {
         if (e.target.closest('#btnBannerSound')) return;
         const bUrl = (state.config.profile.bannerUrl || '').trim();
         if (bUrl && !isVideoUrl(bUrl, state.config.profile.bannerType)) {
@@ -4161,33 +4187,33 @@
         }
       });
 
-      document.getElementById('btnBannerSound').addEventListener('click', e => {
+      document.getElementById('btnBannerSound')?.addEventListener('click', e => {
         e.stopPropagation();
         const vid = document.getElementById('heroBannerVideo');
         handleVideoSoundToggle(vid, e.currentTarget, state.config.profile.bgmUrl, 'hero_banner');
       });
 
-      document.getElementById('btnGlobalBgm').addEventListener('click', () => {
+      document.getElementById('btnGlobalBgm')?.addEventListener('click', () => {
         toggleGlobalBgm();
       });
 
-      document.getElementById('heroAvatar').addEventListener('click', () => {
+      document.getElementById('heroAvatar')?.addEventListener('click', () => {
         if (state.config.profile.avatarUrl.trim()) {
           openLightbox(state.config.profile.avatarUrl.trim());
         }
       });
 
-      document.getElementById('lightboxModal').addEventListener('click', () => {
+      document.getElementById('lightboxModal')?.addEventListener('click', () => {
         document.getElementById('lightboxModal').classList.remove('is-open');
       });
 
-      document.getElementById('btnFollow').addEventListener('click', () => {
+      document.getElementById('btnFollow')?.addEventListener('click', () => {
         state.following = !state.following;
         syncHeaderDom();
         showToast(state.following ? `已关注 ${state.config.profile.name}` : `已取消关注 ${state.config.profile.name}`);
       });
 
-      document.getElementById('btnOpenDm').addEventListener('click', () => {
+      document.getElementById('btnOpenDm')?.addEventListener('click', () => {
         const box = document.getElementById('dmComposer');
         box.classList.toggle('is-open');
         if (box.classList.contains('is-open')) {
@@ -4195,14 +4221,14 @@
         }
       });
 
-      document.getElementById('btnSendDm').addEventListener('click', () => {
+      document.getElementById('btnSendDm')?.addEventListener('click', () => {
         const inp = document.getElementById('dmInput');
         const firstSwipe = Number(state.config.greetings[0]?.swipeId);
         sendOpeningReply(inp.value, Number.isNaN(firstSwipe) ? undefined : firstSwipe);
         inp.value = '';
       });
 
-      document.getElementById('dmInput').addEventListener('keydown', e => {
+      document.getElementById('dmInput')?.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
           e.preventDefault();
           document.getElementById('btnSendDm').click();
@@ -4216,12 +4242,12 @@
         });
       });
 
-      document.getElementById('feedSearchInput').addEventListener('input', e => {
+      document.getElementById('feedSearchInput')?.addEventListener('input', e => {
         state.searchQuery = e.target.value;
         renderMainArea();
       });
 
-      document.getElementById('xAppRoot').addEventListener('click', e => {
+      document.getElementById('xAppRoot')?.addEventListener('click', e => {
         const tagEl = e.target.closest('.x-hashtag');
         if (tagEl) {
           const tagText = '#' + tagEl.getAttribute('data-tag');
